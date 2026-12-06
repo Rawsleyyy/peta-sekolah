@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Peta Sinyal Sekolah — Media pembelajaran interaktif simulasi gamifikasi untuk siswa kelas XI TJKT SMK Negeri 1 Sawit.">
+  <title>Peta Sinyal Sekolah — SMK Negeri 1 Sawit</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F4E79'/%3E%3Cpath d='M14 28a26 26 0 0 1 36 0' fill='none' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M22 36a15 15 0 0 1 20 0' fill='none' stroke='%23F39C12' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <!-- Persistent Top Bar (tampil mulai Layar 3 ke atas) -->
+  <header id="top-bar" class="top-bar no-print" hidden>
+    <div class="top-bar-inner">
+      <div class="top-bar-identity">
+        <span class="top-bar-brand">📡 Peta Sinyal</span>
+        <span id="topbar-user" class="top-bar-user">Konsultan</span>
+      </div>
+      <div class="top-bar-actions">
+        <span id="topbar-points" class="points-pill" aria-live="polite">0 Poin</span>
+        <button type="button" id="nav-missions-btn" class="btn btn-nav">Peta Misi</button>
+        <button type="button" id="nav-profile-btn" class="btn btn-nav">Profil</button>
+        <button type="button" id="nav-info-btn" class="btn btn-nav">Info</button>
+        <button type="button" id="toggle-sound-btn" class="btn btn-nav btn-icon" aria-pressed="false" title="Aktifkan/nonaktifkan suara klik">🔇</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-container">
+    <!-- LAYAR 1: BERANDA -->
+    <section id="screen-home" class="screen" aria-labelledby="home-title">
+      <div class="card hero-card">
+        <div class="school-logo-slot" aria-hidden="true">
+          <svg viewBox="0 0 88 88" width="84" height="84" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="80" height="80" rx="18" fill="#1F4E79"/>
+            <path d="M22 38a31 31 0 0 1 44 0" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+            <path d="M31 47a19 19 0 0 1 26 0" fill="none" stroke="#F39C12" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="44" cy="58" r="6" fill="#FFFFFF"/>
+            <rect x="24" y="68" width="40" height="5" rx="2.5" fill="#D6DEE6"/>
+          </svg>
+        </div>
+        <p class="eyebrow">Informatika • Kelas XI TJKT • SMK Negeri 1 Sawit</p>
+        <h1 id="home-title">Peta Sinyal Sekolah</h1>
+        <p class="hero-subtitle">Jadilah konsultan jaringan untuk usaha di sekolahmu</p>
+        <p class="lead-text">
+          Jelajahi 5 area sekolah, baca data hasil speedtest, kategorikan kualitas sinyal, dan tentukan kelayakan koneksi untuk skenario bisnis digital.
+        </p>
+
+        <div id="home-fresh-actions" class="action-row center-actions">
+          <button type="button" id="btn-start-fresh" class="btn btn-primary btn-lg">Mulai</button>
+        </div>
+
+        <div id="home-resume-actions" class="action-row center-actions" hidden>
+          <button type="button" id="btn-resume-mission" class="btn btn-primary btn-lg">Lanjutkan Misi</button>
+          <button type="button" id="btn-new-session" class="btn btn-secondary btn-lg">Mulai Sesi Baru</button>
+        </div>
+
+        <div class="home-meta-note">
+          <span>100% Offline &amp; Client-Side • Berdampingan dengan Jobsheet</span>
+          <button type="button" id="home-info-btn" class="btn btn-outline btn-sm">Info &amp; Panduan Guru</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 2: PETUNJUK & PENGATURAN SESI -->
+    <section id="screen-guide" class="screen" aria-labelledby="guide-title" hidden>
+      <div class="screen-header">
+        <button type="button" id="btn-guide-back" class="btn btn-outline">← Beranda</button>
+        <div>
+          <h1 id="guide-title">Petunjuk &amp; Pengaturan Sesi</h1>
+          <p class="muted-text">Siapkan identitas sesi sebelum memulai misi konsultan.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Kolom Kiri: Cara Bermain & Referensi Cepat -->
+        <div class="col-stack">
+          <article class="card">
+            <h2>Cara Bermain (3 Langkah)</h2>
+            <ol class="steps-list">
+              <li><strong>Amati &amp; Prediksi:</strong> Pilih area pada denah sekolah, tebak kekuatan sinyalnya (+5 poin), lalu buka data speedtest.</li>
+              <li><strong>Kategorikan Sinyal:</strong> Cocokkan angka Unduh, Unggah, dan Ping dengan batas kriteria Kuat, Sedang, atau Lemah.</li>
+              <li><strong>Analisis Bisnis &amp; Refleksi:</strong> Tentukan kelayakan usaha digital, simpulkan pola pagi vs istirahat, dan selesaikan kuis akhir.</li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <h2>Kartu Referensi Cepat</h2>
+            <dl class="ref-list">
+              <div class="ref-item">
+                <dt>Unduh (Download)</dt>
+                <dd>Kecepatan menerima data dari internet ke perangkat (Mbps).</dd>
+              </div>
+              <div class="ref-item">
+                <dt>Unggah (Upload)</dt>
+                <dd>Kecepatan mengirim data dari perangkat ke internet, penting untuk live streaming &amp; kirim foto (Mbps).</dd>
+              </div>
+              <div class="ref-item">
+                <dt>Ping (Latency)</dt>
+                <dd>Waktu tunda respons bolak-balik paket data dalam milidetik (ms). Makin kecil makin responsif.</dd>
+              </div>
+            </dl>
+            <div class="formula-box">
+              <strong>Rumus Konversi Satuan:</strong> <code>1 MB/s = 8 Mbps</code> (atau <code>Mbps ÷ 8 = MB/s</code>)
+            </div>
+          </article>
+        </div>
+
+        <!-- Kolom Kanan: Form Identitas & Mode Sesi -->
+        <div class="col-stack">
+          <form id="guide-form" class="card" novalidate>
+            <h2>Pengaturan Sesi</h2>
+
+            <div class="form-group">
+              <label for="input-nickname" class="form-label">Nama Panggilan / Nama Tim <span aria-hidden="true">*</span></label>
+              <input type="text" id="input-nickname" class="text-input" maxlength="32" autocomplete="off" placeholder="Contoh: Tim Alpha atau Andi" required>
+              <p class="helper-text">Gunakan nama panggilan atau nama tim saja (tanpa nama lengkap asli atau NIS).</p>
+            </div>
+
+            <fieldset class="form-group fieldset-clean">
+              <legend class="form-label">Mode Penggunaan</legend>
+              <div class="mode-toggle-group">
+                <label class="choice-pill">
+                  <input type="radio" name="session-mode" value="individu" checked>
+                  <span>Mode Individu (Ponsel)</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="session-mode" value="kelompok">
+                  <span>Mode Kelompok (PC Lab)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div id="group-roles-panel" class="roles-panel" hidden>
+              <h3>Pembagian Peran Kelompok</h3>
+              <p class="helper-text">Pastikan tiap anggota memiliki peran, lalu pilih peran utama yang mengoperasikan sesi ini:</p>
+              <ul class="role-checklist">
+                <li><strong>Pengamat Data:</strong> Membaca angka speedtest &amp; letak area pada denah.</li>
+                <li><strong>Pencatat:</strong> Mencatat hasil perbandingan di jobsheet.</li>
+                <li><strong>Penyimpul:</strong> Menyusun alasan berbasis data &amp; kesimpulan refleksi.</li>
+              </ul>
+              <label for="select-role" class="form-label">Peran Aktif di Layar:</label>
+              <select id="select-role" class="text-input">
+                <option value="pengamat">Pengamat Data</option>
+                <option value="pencatat">Pencatat</option>
+                <option value="penyimpul">Penyimpul</option>
+              </select>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="check-understand">
+              <span>Saya paham cara bermain dan siap memulai misi.</span>
+            </label>
+
+            <button type="submit" id="btn-guide-submit" class="btn btn-primary btn-block" disabled>
+              Masuk ke Peta Misi →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 3: PETA MISI -->
+    <section id="screen-missions" class="screen" aria-labelledby="missions-title" hidden>
+      <div class="screen-header">
+        <div>
+          <h1 id="missions-title">Peta Misi Konsultan</h1>
+          <p class="muted-text">Selesaikan setiap level secara berurutan untuk membuka misi berikutnya.</p>
+        </div>
+      </div>
+
+      <div id="missions-grid" class="missions-grid"></div>
+
+      <div id="missions-reflection-banner" class="card highlight-banner" hidden>
+        <div>
+          <h2>Semua 5 Area Level 3 Selesai!</h2>
+          <p>Lanjutkan ke Refleksi Pola, Kuis Akhir 5 soal, dan Kartu Ringkasan Hasil.</p>
+        </div>
+        <button type="button" id="btn-missions-to-reflection" class="btn btn-accent">Lanjut ke Refleksi &amp; Kuis Akhir →</button>
+      </div>
+    </section>
+
+    <!-- LAYAR 4: DENAH SEKOLAH (INLINE SVG) -->
+    <section id="screen-map" class="screen" aria-labelledby="map-title" hidden>
+      <div class="screen-header">
+        <button type="button" id="btn-map-back" class="btn btn-outline">← Peta Misi</button>
+        <div>
+          <h1 id="map-title">Denah Sekolah — <span id="map-level-label">Level 1</span></h1>
+          <p id="map-level-subtitle" class="muted-text"></p>
+        </div>
+      </div>
+
+      <div class="map-layout two-col-grid">
+        <div class="card map-card">
+          <div class="map-toolbar">
+            <span id="map-progress-text" class="progress-badge">0/5 Area Selesai</span>
+            <div class="map-legend" aria-label="Keterangan warna denah">
+              <span class="legend-chip"><span class="dot dot-pending"></span> Belum Dikunjungi</span>
+              <span class="legend-chip"><span class="dot dot-done"></span> Selesai</span>
+            </div>
+          </div>
+
+          <div class="svg-wrapper">
+            <svg id="school-map-svg" viewBox="0 0 800 500" role="img" aria-label="Denah interaktif 5 area Wi-Fi SMK Negeri 1 Sawit" xmlns="http://www.w3.org/2000/svg">
+              <!-- Latar Kompleks Sekolah -->
+              <rect x="0" y="0" width="800" height="500" rx="16" fill="#EDF2F7"/>
+              <!-- Jalur / Koridor -->
+              <rect x="20" y="205" width="760" height="90" rx="10" fill="#DDE6F0"/>
+              <!-- Lapangan Tengah -->
+              <rect x="220" y="216" width="360" height="68" rx="10" fill="#E3EFE4" stroke="#B7D4BA" stroke-width="2"/>
+              <text x="400" y="254" text-anchor="middle" fill="#2E5B34" font-size="16" font-weight="700">LAPANGAN TENGAH &amp; KORIDOR</text>
+
+              <!-- Titik Router Pusat (visual jaringan) -->
+              <g aria-hidden="true" opacity="0.55">
+                <circle cx="400" cy="205" r="7" fill="#1F4E79"/>
+                <circle cx="400" cy="205" r="24" fill="none" stroke="#1F4E79" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <line x1="145" y1="190" x2="400" y2="205" stroke="#8AA9C7" stroke-width="2" stroke-dasharray="5 5"/>
+                <line x1="400" y1="190" x2="400" y2="205" stroke="#8AA9C7" stroke-width="2" stroke-dasharray="5 5"/>
+                <line x1="655" y1="190" x2="400" y2="205" stroke="#8AA9C7" stroke-width="2" stroke-dasharray="5 5"/>
+                <line x1="200" y1="315" x2="400" y2="205" stroke="#8AA9C7" stroke-width="2" stroke-dasharray="5 5"/>
+                <line x1="600" y1="315" x2="400" y2="205" stroke="#8AA9C7" stroke-width="2" stroke-dasharray="5 5"/>
+              </g>
+
+              <!-- AREA 1: LAB KOMPUTER -->
+              <g class="map-area" data-area-id="lab-komputer" tabindex="0" role="button" aria-label="Lab Komputer — Belum dikunjungi">
+                <rect class="area-box" x="28" y="30" width="234" height="160" rx="14"/>
+                <!-- Ikon Komputer -->
+                <rect x="44" y="46" width="30" height="22" rx="3" fill="#1F4E79"/>
+                <rect x="48" y="50" width="22" height="14" rx="1" fill="#FFFFFF"/>
+                <rect x="55" y="70" width="8" height="4" fill="#1F4E79"/>
+                <text class="area-title" x="86" y="64">Lab Komputer</text>
+                <text class="area-time" x="44" y="102">Ukur: Pagi 07.30 WIB</text>
+                <rect class="area-badge-bg" x="44" y="124" width="198" height="38" rx="10"/>
+                <text class="area-badge-text" x="143" y="148" text-anchor="middle">Belum Dikunjungi</text>
+                <g class="area-check" aria-hidden="true">
+                  <circle cx="242" cy="50" r="13" fill="#2E7D32"/>
+                  <path d="M236 50l4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+
+              <!-- AREA 2: RUANG GURU -->
+              <g class="map-area" data-area-id="ruang-guru" tabindex="0" role="button" aria-label="Ruang Guru — Belum dikunjungi">
+                <rect class="area-box" x="283" y="30" width="234" height="160" rx="14"/>
+                <!-- Ikon Ruang Guru -->
+                <rect x="299" y="46" width="30" height="24" rx="4" fill="#1F4E79"/>
+                <circle cx="314" cy="54" r="4" fill="#FFFFFF"/>
+                <path d="M306 66c0-4 16-4 16 0" fill="#FFFFFF"/>
+                <text class="area-title" x="341" y="64">Ruang Guru</text>
+                <text class="area-time" x="299" y="102">Ukur: Pagi 08.30 WIB</text>
+                <rect class="area-badge-bg" x="299" y="124" width="198" height="38" rx="10"/>
+                <text class="area-badge-text" x="398" y="148" text-anchor="middle">Belum Dikunjungi</text>
+                <g class="area-check" aria-hidden="true">
+                  <circle cx="497" cy="50" r="13" fill="#2E7D32"/>
+                  <path d="M491 50l4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+
+              <!-- AREA 3: PERPUSTAKAAN -->
+              <g class="map-area" data-area-id="perpustakaan" tabindex="0" role="button" aria-label="Perpustakaan — Belum dikunjungi">
+                <rect class="area-box" x="538" y="30" width="234" height="160" rx="14"/>
+                <!-- Ikon Buku -->
+                <rect x="554" y="46" width="12" height="24" rx="2" fill="#1F4E79"/>
+                <rect x="568" y="46" width="12" height="24" rx="2" fill="#31689B"/>
+                <line x1="557" y1="53" x2="563" y2="53" stroke="#FFFFFF" stroke-width="2"/>
+                <line x1="571" y1="53" x2="577" y2="53" stroke="#FFFFFF" stroke-width="2"/>
+                <text class="area-title" x="592" y="64">Perpustakaan</text>
+                <text class="area-time" x="554" y="102">Ukur: Pagi 08.15 WIB</text>
+                <rect class="area-badge-bg" x="554" y="124" width="198" height="38" rx="10"/>
+                <text class="area-badge-text" x="653" y="148" text-anchor="middle">Belum Dikunjungi</text>
+                <g class="area-check" aria-hidden="true">
+                  <circle cx="752" cy="50" r="13" fill="#2E7D32"/>
+                  <path d="M746 50l4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+
+              <!-- AREA 4: KANTIN -->
+              <g class="map-area" data-area-id="kantin" tabindex="0" role="button" aria-label="Kantin — Belum dikunjungi">
+                <rect class="area-box" x="28" y="310" width="356" height="160" rx="14"/>
+                <!-- Ikon Kantin (Tenda / Meja) -->
+                <path d="M46 334h32l-4 12H50z" fill="#1F4E79"/>
+                <rect x="52" y="348" width="20" height="8" rx="2" fill="#1F4E79"/>
+                <text class="area-title" x="92" y="346">Kantin</text>
+                <text class="area-time" x="48" y="382">Ukur: Istirahat 10.15 WIB (Padat)</text>
+                <rect class="area-badge-bg" x="48" y="404" width="312" height="38" rx="10"/>
+                <text class="area-badge-text" x="204" y="428" text-anchor="middle">Belum Dikunjungi</text>
+                <g class="area-check" aria-hidden="true">
+                  <circle cx="364" cy="330" r="13" fill="#2E7D32"/>
+                  <path d="M358 330l4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+
+              <!-- AREA 5: TEMPAT IBADAH -->
+              <g class="map-area" data-area-id="tempat-ibadah" tabindex="0" role="button" aria-label="Tempat Ibadah — Belum dikunjungi">
+                <rect class="area-box" x="416" y="310" width="356" height="160" rx="14"/>
+                <!-- Ikon Kubah / Tempat Ibadah -->
+                <path d="M438 342a12 12 0 0 1 24 0v12h-24z" fill="#1F4E79"/>
+                <line x1="450" y1="324" x2="450" y2="330" stroke="#1F4E79" stroke-width="3" stroke-linecap="round"/>
+                <text class="area-title" x="476" y="346">Tempat Ibadah</text>
+                <text class="area-time" x="436" y="382">Ukur: Istirahat 10.25 WIB</text>
+                <rect class="area-badge-bg" x="436" y="404" width="312" height="38" rx="10"/>
+                <text class="area-badge-text" x="592" y="428" text-anchor="middle">Belum Dikunjungi</text>
+                <g class="area-check" aria-hidden="true">
+                  <circle cx="752" cy="330" r="13" fill="#2E7D32"/>
+                  <path d="M746 330l4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <aside class="col-stack">
+          <div class="card">
+            <h2>Instruksi Level Aktif</h2>
+            <p id="map-instruction-text">Pilih salah satu dari 5 area Wi-Fi pada denah sekolah untuk memeriksa data speedtest dan menyelesaikan tantangan.</p>
+            <div id="map-area-checklist" class="mini-status-list"></div>
+          </div>
+
+          <div id="map-next-panel" class="card highlight-banner" hidden>
+            <h2 id="map-next-title">Level Selesai!</h2>
+            <p id="map-next-desc"></p>
+            <button type="button" id="btn-map-next" class="btn btn-accent btn-block">Lanjutkan →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LAYAR 5: KARTU DATA & PREDIKSI -->
+    <section id="screen-predict" class="screen" aria-labelledby="predict-title" hidden>
+      <div class="screen-header">
+        <button type="button" id="btn-predict-back" class="btn btn-outline">← Denah Sekolah</button>
+        <div>
+          <h1 id="predict-title">Kartu Data &amp; Prediksi</h1>
+          <p id="predict-area-meta" class="muted-text"></p>
+        </div>
+      </div>
+
+      <div class="two-col-grid contiguity-layout">
+        <!-- Kiri/Atas: Panel Konteks & Kartu Data -->
+        <div class="col-stack">
+          <article class="card">
+            <div class="area-meta-header">
+              <h2 id="predict-area-name">Area</h2>
+              <span id="predict-time-pill" class="info-pill">Waktu</span>
+            </div>
+            <p id="predict-location-note" class="muted-text"></p>
+          </article>
+
+          <article id="predict-data-card" class="card data-card is-locked" aria-live="polite">
+            <div class="data-card-header">
+              <h2>Hasil Speedtest Area</h2>
+              <span id="predict-lock-status" class="lock-badge">🔒 Terkunci</span>
+            </div>
+            <p id="predict-lock-hint" class="lock-hint">Pilih prediksi awalmu terlebih dahulu untuk membuka kartu data (+5 poin partisipasi).</p>
+            <div class="metrics-grid">
+              <div class="metric-tile">
+                <span class="metric-label">Unduh (Download)</span>
+                <strong id="predict-val-download" class="metric-value">-- Mbps</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Unggah (Upload)</span>
+                <strong id="predict-val-upload" class="metric-value">-- Mbps</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Ping (Latency)</span>
+                <strong id="predict-val-ping" class="metric-value">-- ms</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Kanan/Bawah: Panel Prediksi & Soal Level 1 / Tombol Lanjut -->
+        <div class="col-stack">
+          <article class="card">
+            <h2 id="predict-prompt">Menurutmu, seberapa kuat sinyal di area ini?</h2>
+            <p class="helper-text">Prediksi awal mendapat +5 poin partisipasi (tidak dinilai benar/salah).</p>
+            <div id="predict-choices" class="category-btn-group">
+              <button type="button" class="btn btn-cat btn-strong" data-predict-cat="kuat">▲ Kuat</button>
+              <button type="button" class="btn btn-cat btn-medium" data-predict-cat="sedang">● Sedang</button>
+              <button type="button" class="btn btn-cat btn-weak" data-predict-cat="lemah">▼ Lemah</button>
+            </div>
+            <div id="predict-feedback" class="feedback-box" hidden></div>
+          </article>
+
+          <!-- Soal Membaca Data (Khusus Level 1) -->
+          <article id="level1-question-card" class="card" hidden>
+            <h2>Tantangan Membaca Data (Level 1)</h2>
+            <p id="l1-prompt" class="question-text"></p>
+            <div id="l1-options" class="option-stack"></div>
+            <div id="l1-feedback" class="feedback-box" hidden></div>
+            <button type="button" id="btn-l1-back-map" class="btn btn-primary btn-block" hidden>Kembali ke Denah Sekolah</button>
+          </article>
+
+          <!-- Tombol Lanjut ke Layar 6 (Khusus Level 2 & 3) -->
+          <div id="predict-next-wrap" class="card" hidden>
+            <p class="helper-text">Data speedtest sudah terbuka. Lanjutkan ke Tantangan Kategorisasi Sinyal.</p>
+            <button type="button" id="btn-predict-to-categorize" class="btn btn-primary btn-block">Lanjut ke Kategorisasi →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 6: TANTANGAN KATEGORISASI -->
+    <section id="screen-categorize" class="screen" aria-labelledby="categorize-title" hidden>
+      <div class="screen-header">
+        <button type="button" id="btn-categorize-back" class="btn btn-outline">← Kembali</button>
+        <div>
+          <h1 id="categorize-title">Tantangan Kategorisasi</h1>
+          <p id="categorize-area-meta" class="muted-text"></p>
+        </div>
+      </div>
+
+      <div class="two-col-grid contiguity-layout">
+        <!-- Kiri/Atas Sticky: Kartu Data -->
+        <aside class="col-stack sticky-col">
+          <article class="card data-card">
+            <div class="area-meta-header">
+              <h2 id="cat-area-name">Area</h2>
+              <span id="cat-time-pill" class="info-pill">Waktu</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-tile">
+                <span class="metric-label">Unduh (Download)</span>
+                <strong id="cat-val-download" class="metric-value">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Unggah (Upload)</span>
+                <strong id="cat-val-upload" class="metric-value">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Ping (Latency)</span>
+                <strong id="cat-val-ping" class="metric-value">--</strong>
+              </div>
+            </div>
+            <button type="button" id="btn-toggle-criteria" class="btn btn-outline btn-block" aria-expanded="false">
+              Lihat Batas Kriteria
+            </button>
+            <div id="cat-criteria-panel" class="criteria-drawer" hidden>
+              <table class="compact-table">
+                <thead>
+                  <tr>
+                    <th>Kategori</th>
+                    <th>Unduh</th>
+                    <th>Unggah</th>
+                    <th>Ping</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="status-pill status-kuat">▲ Kuat</span></td>
+                    <td>≥ 25 Mbps</td>
+                    <td>≥ 10 Mbps</td>
+                    <td>≤ 40 ms</td>
+                  </tr>
+                  <tr>
+                    <td><span class="status-pill status-sedang">● Sedang</span></td>
+                    <td>≥ 10 Mbps</td>
+                    <td>≥ 3 Mbps</td>
+                    <td>≤ 100 ms</td>
+                  </tr>
+                  <tr>
+                    <td><span class="status-pill status-lemah">▼ Lemah</span></td>
+                    <td>&lt; 10 Mbps</td>
+                    <td>&lt; 3 Mbps</td>
+                    <td>&gt; 100 ms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </aside>
+
+        <!-- Kanan/Bawah: Panel Pertanyaan Kategorisasi -->
+        <div class="col-stack">
+          <article class="card">
+            <h2>Pertanyaan Kategorisasi</h2>
+            <p class="question-text">Berdasarkan data di samping, sinyal ini termasuk kategori apa?</p>
+            <p id="cat-attempts-info" class="helper-text">Percobaan 1 (+20 poin), Percobaan 2 (+10 poin), Percobaan 3 (+5 poin).</p>
+            <div id="cat-choices" class="category-btn-group">
+              <button type="button" class="btn btn-cat btn-strong" data-cat-choice="kuat">▲ Kuat</button>
+              <button type="button" class="btn btn-cat btn-medium" data-cat-choice="sedang">● Sedang</button>
+              <button type="button" class="btn btn-cat btn-weak" data-cat-choice="lemah">▼ Lemah</button>
+            </div>
+            <div id="cat-feedback" class="feedback-box" aria-live="polite" hidden></div>
+            <button type="button" id="btn-cat-next" class="btn btn-primary btn-block" hidden>Lanjutkan →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 7: TANTANGAN KELAYAKAN BISNIS -->
+    <section id="screen-business" class="screen" aria-labelledby="business-title" hidden>
+      <div class="screen-header">
+        <button type="button" id="btn-business-back" class="btn btn-outline">← Kembali</button>
+        <div>
+          <h1 id="business-title">Tantangan Kelayakan Bisnis</h1>
+          <p id="business-area-meta" class="muted-text"></p>
+        </div>
+      </div>
+
+      <div class="two-col-grid contiguity-layout">
+        <!-- Kiri/Atas Sticky: Kartu Data & Skenario -->
+        <aside class="col-stack sticky-col">
+          <article class="card data-card">
+            <div class="area-meta-header">
+              <h2 id="biz-area-name">Area</h2>
+              <span id="biz-cat-pill" class="status-pill">Kategori</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-tile">
+                <span class="metric-label">Unduh (Download)</span>
+                <strong id="biz-val-download" class="metric-value">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Unggah (Upload)</span>
+                <strong id="biz-val-upload" class="metric-value">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Ping (Latency)</span>
+                <strong id="biz-val-ping" class="metric-value">--</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="card scenario-card">
+            <span class="eyebrow">Skenario Bisnis Digital</span>
+            <h2 id="biz-scenario-title">Skenario</h2>
+            <p class="requirement-line"><strong>Syarat Minimum:</strong> <span id="biz-scenario-req"></span></p>
+          </article>
+        </aside>
+
+        <!-- Kanan/Bawah: Keputusan & Alasan Berbasis Data -->
+        <div class="col-stack">
+          <article class="card">
+            <h2>1. Keputusan Kelayakan</h2>
+            <p class="helper-text">Bandingkan data speedtest area dengan syarat minimum skenario bisnis.</p>
+            <div class="decision-btn-group">
+              <button type="button" id="btn-biz-feasible-yes" class="btn btn-decision" data-feasible="true">✓ Layak</button>
+              <button type="button" id="btn-biz-feasible-no" class="btn btn-decision" data-feasible="false">✕ Tidak Layak</button>
+            </div>
+
+            <h2>2. Pilih Alasan Berbasis Data</h2>
+            <div id="biz-reasons-list" class="option-stack"></div>
+
+            <button type="button" id="btn-biz-submit" class="btn btn-primary btn-block" disabled>
+              Kirim Analisis Bisnis
+            </button>
+
+            <div id="biz-feedback" class="feedback-box" aria-live="polite" hidden></div>
+            <div id="biz-comparison-wrap" hidden>
+              <h3>Perbandingan Data vs Syarat Skenario</h3>
+              <div class="table-scroll">
+                <table class="compact-table">
+                  <thead>
+                    <tr>
+                      <th>Indikator</th>
+                      <th>Data Area</th>
+                      <th>Syarat</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="biz-comparison-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <button type="button" id="btn-biz-next" class="btn btn-primary btn-block" hidden>Lanjutkan →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 8: REFLEKSI, KUIS AKHIR & HASIL -->
+    <section id="screen-reflection" class="screen" aria-labelledby="reflection-title" hidden>
+      <div class="screen-header no-print">
+        <button type="button" id="btn-reflection-back" class="btn btn-outline">← Peta Misi</button>
+        <div>
+          <h1 id="reflection-title">Refleksi, Kuis Akhir &amp; Hasil</h1>
+          <p class="muted-text">Tuntaskan 3 tahap akhir untuk merekap hasil belajar konsultanmu.</p>
+        </div>
+      </div>
+
+      <nav class="step-tabs no-print" aria-label="Tahapan Evaluasi Akhir">
+        <button type="button" class="step-tab is-active" data-step="1">1. Refleksi Pola</button>
+        <button type="button" class="step-tab" data-step="2">2. Kuis Akhir (5 Soal)</button>
+        <button type="button" class="step-tab" data-step="3">3. Kartu Ringkasan</button>
+      </nav>
+
+      <!-- Sub-langkah 1: Refleksi -->
+      <div id="reflection-step-1" class="card no-print">
+        <h2>Tahap 1: Refleksi Pola Pagi vs Jam Istirahat</h2>
+        <p class="helper-text">Amati kembali ringkasan data pengukuran dari ke-5 area berikut sebelum menjawab:</p>
+        <div class="table-scroll">
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Waktu Ukur</th>
+                <th>Unduh</th>
+                <th>Unggah</th>
+                <th>Ping</th>
+                <th>Kategori</th>
+              </tr>
+            </thead>
+            <tbody id="reflection-data-table"></tbody>
+          </table>
+        </div>
+
+        <form id="reflection-form" novalidate>
+          <div class="form-group">
+            <label for="input-reflection-text" class="form-label">
+              Apa pola yang kamu lihat? Mengapa hasil pagi dan jam istirahat berbeda? (minimal 15 karakter)
+            </label>
+            <textarea id="input-reflection-text" class="text-input textarea-input" rows="4" placeholder="Tuliskan pengamatanmu tentang perbandingan sinyal pagi vs istirahat..."></textarea>
+            <span id="reflection-char-count" class="helper-text">0/15 karakter minimum</span>
+          </div>
+
+          <fieldset class="form-group fieldset-clean">
+            <legend class="form-label">Pilih Kesimpulan Utama:</legend>
+            <div id="reflection-conclusions-list" class="option-stack"></div>
+          </fieldset>
+
+          <button type="submit" id="btn-reflection-submit" class="btn btn-primary">Simpan Refleksi (+10 Poin)</button>
+        </form>
+
+        <div id="reflection-pattern-result" class="feedback-box feedback-success" hidden>
+          <h3>Rangkuman Pola Jaringan Sekolah</h3>
+          <p id="reflection-pattern-text"></p>
+          <button type="button" id="btn-goto-quiz" class="btn btn-primary">Lanjut ke Kuis Akhir →</button>
+        </div>
+      </div>
+
+      <!-- Sub-langkah 2: Kuis Akhir -->
+      <div id="reflection-step-2" class="card no-print" hidden>
+        <h2>Tahap 2: Kuis Akhir (5 Soal Pilihan Ganda)</h2>
+        <p class="helper-text">Mencakup TP1 (Membaca Data), TP2 (Kategorisasi), TP3 (Kelayakan Bisnis), dan Refleksi. (+10 poin per jawaban benar).</p>
+        <form id="quiz-form" novalidate>
+          <div id="quiz-questions-container" class="quiz-stack"></div>
+          <button type="submit" id="btn-quiz-submit" class="btn btn-primary btn-block">Kirim Jawaban Kuis</button>
+        </form>
+        <div id="quiz-result-banner" class="feedback-box" hidden></div>
+        <button type="button" id="btn-goto-summary" class="btn btn-accent btn-block" hidden>Lihat Kartu Ringkasan Hasil →</button>
+      </div>
+
+      <!-- Sub-langkah 3: Kartu Ringkasan Hasil (Printable) -->
+      <div id="reflection-step-3">
+        <article id="summary-card-printable" class="card summary-card">
+          <div class="summary-header">
+            <div>
+              <p class="eyebrow">SMK Negeri 1 Sawit • Informatika XI TJKT</p>
+              <h2>Kartu Ringkasan Hasil Peta Sinyal Sekolah</h2>
+            </div>
+            <span id="summary-date-stamp" class="info-pill">Sesi Lokal</span>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-stat">
+              <span class="metric-label">Identitas Sesi</span>
+              <strong id="summary-identity">-</strong>
+            </div>
+            <div class="summary-stat">
+              <span class="metric-label">Total Poin</span>
+              <strong id="summary-points">0</strong>
+            </div>
+            <div class="summary-stat">
+              <span class="metric-label">Gelar Konsultan</span>
+              <strong id="summary-title">-</strong>
+            </div>
+            <div class="summary-stat">
+              <span class="metric-label">Skor Kuis Akhir</span>
+              <strong id="summary-quiz-score">0/100</strong>
+            </div>
+          </div>
+
+          <div class="summary-section">
+            <h3>Lencana Diperoleh</h3>
+            <p id="summary-badges">-</p>
+          </div>
+
+          <div class="summary-section">
+            <h3>Refleksi Tertulis Siswa</h3>
+            <blockquote id="summary-reflection-quote" class="reflection-quote">-</blockquote>
+          </div>
+
+          <div class="summary-section">
+            <h3>Rekap Pencapaian 5 Area (Level 3)</h3>
+            <div id="summary-areas-recap" class="mini-recap-grid"></div>
+          </div>
+        </article>
+
+        <div class="card no-print summary-actions-card">
+          <div class="action-row">
+            <button type="button" id="btn-copy-summary" class="btn btn-primary">📋 Salin Ringkasan</button>
+            <button type="button" id="btn-print-summary" class="btn btn-accent">🖨️ Cetak / Simpan PDF</button>
+          </div>
+          <div class="action-row secondary-nav-row">
+            <button type="button" id="btn-summary-to-missions" class="btn btn-outline">Kembali ke Peta Misi</button>
+            <button type="button" id="btn-summary-to-profile" class="btn btn-outline">Lihat Profil &amp; Lencana</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 9: PROFIL & PERINGKAT LOKAL -->
+    <section id="screen-profile" class="screen" aria-labelledby="profile-title" hidden>
+      <div class="screen-header">
+        <button type="button" id="btn-profile-back" class="btn btn-outline">← Peta Misi</button>
+        <div>
+          <h1 id="profile-title">Profil &amp; Peringkat Lokal</h1>
+          <p class="muted-text">Pantau gelar konsultan, koleksi lencana, dan riwayat skor perangkat ini.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="col-stack">
+          <article class="card">
+            <h2>Identitas &amp; Gelar Konsultan</h2>
+            <div class="profile-summary-list">
+              <div><span class="muted-text">Nama Panggilan / Tim:</span> <strong id="profile-nickname">-</strong></div>
+              <div><span class="muted-text">Mode &amp; Peran:</span> <strong id="profile-mode-role">-</strong></div>
+              <div><span class="muted-text">Total Poin:</span> <strong id="profile-points">0 Poin</strong></div>
+              <div><span class="muted-text">Gelar Konsultan:</span> <strong id="profile-consultant-title">Magang Jaringan</strong></div>
+            </div>
+            <div class="progress-track-wrap">
+              <div class="progress-track">
+                <div id="profile-title-bar" class="progress-fill" style="width: 0%;"></div>
+              </div>
+              <p id="profile-title-next" class="helper-text"></p>
+            </div>
+
+            <hr class="divider">
+            <div class="reset-zone">
+              <h3>Bersihkan Perangkat Lab</h3>
+              <p class="helper-text">Gunakan sebelum berganti siswa/kelompok pada PC lab yang sama.</p>
+              <button type="button" id="btn-reset-progress" class="btn btn-danger">Reset Progres</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-stack">
+          <article class="card">
+            <h2>Galeri Lencana (Badges)</h2>
+            <div id="badges-gallery" class="badges-grid"></div>
+          </article>
+
+          <article id="leaderboard-card" class="card">
+            <div class="area-meta-header">
+              <h2>Papan Peringkat Lokal</h2>
+              <span class="info-pill">Maks. 20 Entri</span>
+            </div>
+            <p class="helper-text">Tersimpan hanya di peramban perangkat ini (tanpa server eksternal).</p>
+            <div id="leaderboard-content"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 10: INFO & PANDUAN GURU -->
+    <section id="screen-info" class="screen" aria-labelledby="info-title" hidden>
+      <div class="screen-header">
+        <button type="button" id="btn-info-back" class="btn btn-outline">← Kembali</button>
+        <div>
+          <h1 id="info-title">Info &amp; Panduan Guru</h1>
+          <p class="muted-text">Dokumentasi metodologi, referensi kriteria, dan kontrol fasilitator kelas.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="col-stack">
+          <article class="card">
+            <h2>Kontrol Guru</h2>
+            <div class="control-row">
+              <div>
+                <strong>Tampilkan Papan Peringkat Lokal</strong>
+                <p class="helper-text">Sembunyikan untuk menjaga kelas tetap inklusif tanpa tekanan peringkat. Bisa juga memakai parameter URL <code>?peringkat=off</code>.</p>
+              </div>
+              <button type="button" id="btn-toggle-leaderboard" class="btn btn-secondary" aria-pressed="true">Aktif</button>
+            </div>
+            <div class="control-row">
+              <div>
+                <strong>Efek Suara Umpan Balik (Web Audio)</strong>
+                <p class="helper-text">Default mati agar suasana kelas tetap tenang saat digunakan 36 siswa serentak.</p>
+              </div>
+              <button type="button" id="btn-info-sound" class="btn btn-outline" aria-pressed="false">Nonaktif</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Panduan Guru 1 Halaman (3 JP / 1 × 40 Menit Misi)</h2>
+            <ol class="steps-list">
+              <li><strong>Pemantik (5 menit):</strong> Tanyakan pengalaman siswa saat Wi-Fi kantin lambat di jam istirahat. Perkenalkan peran konsultan jaringan.</li>
+              <li><strong>Aktivitas Inti (25 menit):</strong> Siswa menyelesaikan Level 1–3 berpasangan/individu sambil mencatat angka dan alasan di jobsheet cetak.</li>
+              <li><strong>Refleksi Klasikal (10 menit):</strong> Bandingkan temuan waktu ukur Pagi vs Istirahat, bahas 5 soal kuis, lalu minta siswa klik <em>Salin Ringkasan</em> ke grup kelas/LMS.</li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <h2>Sumber Data &amp; Lisensi Aset</h2>
+            <p><strong>Sumber Data Speedtest:</strong> Simulasi pengukuran representatif jaringan Wi-Fi SMK Negeri 1 Sawit pada pagi hari (07.30–08.30 WIB) dan jam istirahat (10.15–10.25 WIB). Guru dapat memperbarui angka riil langsung di file <code>js/data.js</code>.</p>
+            <p><strong>Lisensi Aset:</strong> 100% ikon, denah SVG, dan kode dibuat secara lokal (tanpa CDN, tanpa font eksternal, tanpa aset pihak ketiga berhak cipta).</p>
+          </article>
+        </div>
+
+        <div class="col-stack">
+          <article class="card">
+            <h2>Tabel Kriteria Kategori Sinyal</h2>
+            <div class="table-scroll">
+              <table class="compact-table">
+                <thead>
+                  <tr>
+                    <th>Kategori</th>
+                    <th>Unduh Min.</th>
+                    <th>Unggah Min.</th>
+                    <th>Ping Maks.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="status-pill status-kuat">▲ Kuat</span></td>
+                    <td>25 Mbps</td>
+                    <td>10 Mbps</td>
+                    <td>40 ms</td>
+                  </tr>
+                  <tr>
+                    <td><span class="status-pill status-sedang">● Sedang</span></td>
+                    <td>10 Mbps</td>
+                    <td>3 Mbps</td>
+                    <td>100 ms</td>
+                  </tr>
+                  <tr>
+                    <td><span class="status-pill status-lemah">▼ Lemah</span></td>
+                    <td>&lt; 10 Mbps</td>
+                    <td>&lt; 3 Mbps</td>
+                    <td>&gt; 100 ms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Daftar Skenario Bisnis &amp; Syarat Minimum</h2>
+            <div class="table-scroll">
+              <table class="compact-table">
+                <thead>
+                  <tr>
+                    <th>Area</th>
+                    <th>Skenario Bisnis</th>
+                    <th>Syarat Minimum</th>
+                    <th>Hasil</th>
+                  </tr>
+                </thead>
+                <tbody id="info-scenarios-table"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Konfirmasi -->
+  <div id="confirm-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <h2 id="modal-title">Konfirmasi</h2>
+      <p id="modal-message"></p>
+      <label id="modal-extra-wrap" class="checkbox-row" hidden>
+        <input type="checkbox" id="modal-extra-checkbox">
+        <span id="modal-extra-label"></span>
+      </label>
+      <div class="action-row modal-actions">
+        <button type="button" id="modal-cancel-btn" class="btn btn-outline">Batal</button>
+        <button type="button" id="modal-confirm-btn" class="btn btn-danger">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
